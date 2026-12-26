@@ -52,4 +52,5 @@ add_pg_test(osmdbt-get-log)
 add_pg_test(osmdbt-get-log-max-changes)
 add_pg_test(osmdbt-log-pid-fail)
 add_pg_test(osmdbt-redaction)
+add_pg_test(osmdbt-redaction-create-diff)
 
