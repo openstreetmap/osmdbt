@@ -21,6 +21,7 @@
 #include <filesystem>
 #include <limits>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -337,6 +338,12 @@ tags_iterator add_tags(tags_iterator it, tags_iterator end,
                        osmium::object_version_type version,
                        osmium::builder::Builder &builder)
 {
+    // Skip entries of redacted objects that are not in the output
+    while (it != end &&
+           std::tie(it->id, it->version) < std::tie(id, version)) {
+        ++it;
+    }
+
     if (it == end || it->id != id || it->version != version) {
         return it;
     }
@@ -355,6 +362,12 @@ way_nodes_iterator add_way_nodes(way_nodes_iterator it, way_nodes_iterator end,
                                  osmium::object_version_type version,
                                  osmium::builder::Builder &builder)
 {
+    // Skip entries of redacted objects that are not in the output
+    while (it != end &&
+           std::tie(it->way_id, it->version) < std::tie(id, version)) {
+        ++it;
+    }
+
     if (it == end || it->way_id != id || it->version != version) {
         return it;
     }
@@ -373,6 +386,12 @@ members_iterator add_members(members_iterator it, members_iterator end,
                              osmium::object_version_type version,
                              osmium::builder::Builder &builder)
 {
+    // Skip entries of redacted objects that are not in the output
+    while (it != end &&
+           std::tie(it->relation_id, it->version) < std::tie(id, version)) {
+        ++it;
+    }
+
     if (it == end || it->relation_id != id || it->version != version) {
         return it;
     }
